@@ -1,0 +1,83 @@
+{
+  "targetDomain": "tniad.mil.id",
+  "targetPort": 80,
+  "targetDescription": "Sistem Honeypot untuk Website dari Politeknik Angkatan Darat",
+  "honeypotType": "web",
+  "monitoring": {
+    "enabled": true,
+    "realTimeUpdates": true,
+    "alertThreshold": 0.7,
+    "maxLogsRetention": 50000,
+    "exportFormat": "csv"
+  },
+  "tools": {
+    "exportEnabled": true,
+    "alertsEnabled": true,
+    "analyticsEnabled": true,
+    "mlEnabled": true,
+    "websocketEnabled": true
+  },
+  "toolsColumns": {
+    "timestamp": true,
+    "sourceIp": true,
+    "endpoint": true,
+    "method": true,
+    "status": true,
+    "threatLevel": true,
+    "attackType": true,
+    "userAgent": true
+  },
+  "detection": {
+    "mlModelsEnabled": true,
+    "anomalyThreshold": 0.6,
+    "autoBlockThreats": false,
+    "sensitiveEndpoints": [
+      "/admin",
+      "/login",
+      "/auth",
+      "/dashboard",
+      "/api",
+      "/berita/admin",
+      "/struktur-organisasi/internal",
+      "/data-personel",
+      "/operasi/rahasia",
+      "/sistem-informasi",
+      "/database",
+      "/backup",
+      "/logs",
+      "/config"
+    ]
+  },
+  "tniadSettings": {
+    "mimicRealSite": true,
+    "customPages": [
+      "/",
+      "/beranda",
+      "/profil",
+      "/berita",
+      "/pengumuman",
+      "/struktur-organisasi",
+      "/satuan",
+      "/layanan",
+      "/kontak",
+      "/data-personel",
+      "/sistem-informasi",
+      "/operasi",
+      "/latihan",
+      "/sejarah",
+      "/visi-misi",
+      "/galeri"
+    ],
+    "indonesianContent": true,
+    "militaryTerminology": true
+  },
+  "alerts": {
+    "emailNotifications": false
+  },
+  "storage": {
+    "type": "memory",
+    "backupEnabled": true,
+    "backupInterval": 1800,
+    "maxBackupFiles": 20
+  }
+}

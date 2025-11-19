@@ -1,0 +1,140 @@
+[
+  {
+    "id": "1",
+    "attackType": "SQL Injection",
+    "technique": "UNION SELECT",
+    "description": "Serangan SQL Injection menggunakan UNION SELECT untuk mengekstrak data",
+    "patterns": [
+      "UNION",
+      "SELECT",
+      "FROM",
+      "WHERE"
+    ],
+    "examples": [
+      "' OR '1'='1",
+      "UNION SELECT * FROM users",
+      "'; DROP TABLE users--"
+    ],
+    "threatLevel": "HIGH",
+    "detectedAt": "2025-11-18T12:55:44.606Z",
+    "isAutoAdded": false
+  },
+  {
+    "id": "2",
+    "attackType": "XSS Attempt",
+    "technique": "Script Injection",
+    "description": "Cross-site scripting attack dengan injeksi script JavaScript",
+    "patterns": [
+      "<script>",
+      "javascript:",
+      "onerror=",
+      "onclick="
+    ],
+    "examples": [
+      "<script>alert('XSS')</script>",
+      "javascript:alert(1)",
+      "<img onerror='alert(1)'>"
+    ],
+    "threatLevel": "MEDIUM",
+    "detectedAt": "2025-11-18T12:55:44.606Z",
+    "isAutoAdded": false
+  },
+  {
+    "id": "3",
+    "attackType": "Brute Force",
+    "technique": "Credential Stuffing",
+    "description": "Serangan brute force dengan multiple login attempts",
+    "patterns": [
+      "/login",
+      "/admin",
+      "/auth",
+      "password",
+      "username"
+    ],
+    "examples": [
+      "POST /login dengan multiple attempts",
+      "Rapid authentication requests"
+    ],
+    "threatLevel": "MEDIUM",
+    "detectedAt": "2025-11-18T12:55:44.606Z",
+    "isAutoAdded": false
+  },
+  {
+    "id": "4",
+    "attackType": "DDoS",
+    "technique": "Volume-based Attack",
+    "description": "Distributed Denial of Service dengan high request rate",
+    "patterns": [
+      "High request frequency",
+      "Multiple IPs",
+      "Rapid requests"
+    ],
+    "examples": [
+      ">50 requests/min dari IP yang sama",
+      "Traffic spike dari multiple sources"
+    ],
+    "threatLevel": "HIGH",
+    "detectedAt": "2025-11-18T12:55:44.606Z",
+    "isAutoAdded": false
+  },
+  {
+    "id": "5",
+    "attackType": "HTTPS MITM Attack",
+    "technique": "SSL/TLS Interception",
+    "description": "Man-in-the-middle attack pada koneksi HTTPS untuk intercept data",
+    "patterns": [
+      "SSL",
+      "TLS",
+      "Certificate",
+      "443",
+      "HTTPS"
+    ],
+    "examples": [
+      "SSL certificate validation bypass",
+      "HTTPS connection hijacking pada port 443"
+    ],
+    "threatLevel": "CRITICAL",
+    "detectedAt": "2025-11-18T12:55:44.606Z",
+    "isAutoAdded": false
+  },
+  {
+    "id": "6",
+    "attackType": "HTTPS Brute Force",
+    "technique": "Credential Stuffing",
+    "description": "Brute force attack pada endpoint HTTPS (port 443) untuk mendapatkan akses",
+    "patterns": [
+      "HTTPS",
+      "443",
+      "/login",
+      "/admin",
+      "POST"
+    ],
+    "examples": [
+      "POST https://target:443/login dengan multiple attempts",
+      "HTTPS authentication brute force"
+    ],
+    "threatLevel": "HIGH",
+    "detectedAt": "2025-11-18T12:55:44.607Z",
+    "isAutoAdded": false
+  },
+  {
+    "id": "7",
+    "attackType": "HTTPS SQL Injection",
+    "technique": "Encrypted Payload Injection",
+    "description": "SQL injection attack melalui HTTPS connection untuk bypass firewall",
+    "patterns": [
+      "HTTPS",
+      "443",
+      "UNION SELECT",
+      "SQL",
+      "Encrypted"
+    ],
+    "examples": [
+      "POST https://target:443/search?q=UNION SELECT",
+      "HTTPS SQL injection dengan encrypted payload"
+    ],
+    "threatLevel": "HIGH",
+    "detectedAt": "2025-11-18T12:55:44.607Z",
+    "isAutoAdded": false
+  }
+]
